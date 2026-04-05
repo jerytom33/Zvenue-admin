@@ -3,7 +3,7 @@
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { showSubmittedData } from '@/lib/show-submitted-data'
+import { useCreateUser, useUpdateUser } from '../data/users'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -127,9 +127,32 @@ export function UsersActionDialog({
         },
   })
 
+  const createUser = useCreateUser()
+  const updateUser = useUpdateUser()
+
   const onSubmit = (values: UserForm) => {
+    if (isEdit && currentRow) {
+      updateUser.mutate({
+        id: currentRow.id,
+        firstName: values.firstName,
+        lastName: values.lastName,
+        username: values.username,
+        email: values.email,
+        phoneNumber: values.phoneNumber,
+        role: values.role as User['role'],
+      })
+    } else {
+      createUser.mutate({
+        firstName: values.firstName,
+        lastName: values.lastName,
+        username: values.username,
+        email: values.email,
+        phoneNumber: values.phoneNumber,
+        role: values.role as User['role'],
+        status: 'active',
+      })
+    }
     form.reset()
-    showSubmittedData(values)
     onOpenChange(false)
   }
 

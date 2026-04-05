@@ -4,26 +4,27 @@ import { useState } from 'react'
 import { type Table } from '@tanstack/react-table'
 import { AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
-import { sleep } from '@/lib/utils'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { useDeleteUsers } from '../data/users'
 
-type UserMultiDeleteDialogProps<TData> = {
+type UserMultiDeleteDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  table: Table<TData>
+  table: Table<any>
 }
 
 const CONFIRM_WORD = 'DELETE'
 
-export function UsersMultiDeleteDialog<TData>({
+export function UsersMultiDeleteDialog({
   open,
   onOpenChange,
   table,
-}: UserMultiDeleteDialogProps<TData>) {
+}: UserMultiDeleteDialogProps) {
   const [value, setValue] = useState('')
+  const deleteUsers = useDeleteUsers()
 
   const selectedRows = table.getFilteredSelectedRowModel().rows
 
@@ -33,19 +34,11 @@ export function UsersMultiDeleteDialog<TData>({
       return
     }
 
+    const ids = selectedRows.map((row) => row.original.id)
+    deleteUsers.mutate(ids)
+    setValue('')
+    table.resetRowSelection()
     onOpenChange(false)
-
-    toast.promise(sleep(2000), {
-      loading: 'Deleting users...',
-      success: () => {
-        setValue('')
-        table.resetRowSelection()
-        return `Deleted ${selectedRows.length} ${
-          selectedRows.length > 1 ? 'users' : 'user'
-        }`
-      },
-      error: 'Error',
-    })
   }
 
   return (

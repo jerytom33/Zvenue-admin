@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { AlertTriangle } from 'lucide-react'
-import { showSubmittedData } from '@/lib/show-submitted-data'
+import { useDeleteUser } from '../data/users'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -22,11 +22,13 @@ export function UsersDeleteDialog({
 }: UserDeleteDialogProps) {
   const [value, setValue] = useState('')
 
+  const deleteUser = useDeleteUser()
+
   const handleDelete = () => {
     if (value.trim() !== currentRow.username) return
 
+    deleteUser.mutate(currentRow.id)
     onOpenChange(false)
-    showSubmittedData(currentRow, 'The following user has been deleted:')
   }
 
   return (

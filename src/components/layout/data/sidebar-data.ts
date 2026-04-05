@@ -3,7 +3,6 @@ import {
   LayoutDashboard,
   Monitor,
   Bug,
-  ListTodo,
   FileX,
   HelpCircle,
   Lock,
@@ -21,16 +20,14 @@ import {
   AudioWaveform,
   Command,
   GalleryVerticalEnd,
+  UserRound,
+  FolderTree,
+  MapPin,
+  CreditCard,
 } from 'lucide-react'
-import { ClerkLogo } from '@/assets/clerk-logo'
 import { type SidebarData } from '../types'
 
-export const sidebarData: SidebarData = {
-  user: {
-    name: 'satnaing',
-    email: 'satnaingdev@gmail.com',
-    avatar: '/avatars/shadcn.jpg',
-  },
+export const sidebarData: Omit<SidebarData, 'user'> = {
   teams: [
     {
       name: 'Shadcn Admin',
@@ -58,9 +55,24 @@ export const sidebarData: SidebarData = {
           icon: LayoutDashboard,
         },
         {
-          title: 'Tasks',
-          url: '/tasks',
-          icon: ListTodo,
+          title: 'Customers',
+          url: '/customers',
+          icon: UserRound,
+        },
+        {
+          title: 'Categories',
+          url: '/categories',
+          icon: FolderTree,
+        },
+        {
+          title: 'Locations',
+          url: '/locations',
+          icon: MapPin,
+        },
+        {
+          title: 'Subscriptions',
+          url: '/subscriptions',
+          icon: CreditCard,
         },
         {
           title: 'Apps',
@@ -77,24 +89,6 @@ export const sidebarData: SidebarData = {
           title: 'Users',
           url: '/users',
           icon: Users,
-        },
-        {
-          title: 'Secured by Clerk',
-          icon: ClerkLogo,
-          items: [
-            {
-              title: 'Sign In',
-              url: '/clerk/sign-in',
-            },
-            {
-              title: 'Sign Up',
-              url: '/clerk/sign-up',
-            },
-            {
-              title: 'User Management',
-              url: '/clerk/user-management',
-            },
-          ],
         },
       ],
     },
